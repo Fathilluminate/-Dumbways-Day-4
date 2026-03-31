@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FRUITAMIN - Apple Style</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --apple-red: #ff6b6b;
+        --apple-blush: #fff0f0;
+        --apple-gray: #f5f5f7;
+        --apple-text: #1d1d1f;
+      }
+      body {
+        background-color: var(--apple-gray);
+        font-family: "Inter", sans-serif;
+        color: var(--apple-text);
+      }
+      .navbar {
+        background-color: rgba(255, 255, 255, 0.8) !important;
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid #d2d2d7;
+      }
+      .navbar-brand {
+        font-weight: 700;
+        color: var(--apple-text) !important;
+        letter-spacing: -1px;
+      }
+      .form-container {
+        background: white;
+        border-radius: 24px;
+        border: 1px solid #d2d2d7;
+      }
+      .btn-apple {
+        background-color: var(--apple-red);
+        color: white;
+        font-weight: 600;
+        border-radius: 12px;
+        padding: 12px;
+        transition: 0.2s;
+        border: none;
+      }
+      .btn-apple:hover {
+        opacity: 0.8;
+        transform: scale(0.98);
+      }
+      .card-fruit {
+        border: none;
+        border-radius: 20px;
+        background: white;
+        transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      .card-fruit:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
+      }
+      .card-fruit img {
+        border-radius: 16px;
+        height: 220px;
+        object-fit: cover;
+      }
+      .badge-qty {
+        background-color: var(--apple-blush);
+        color: var(--apple-red);
+        border: 1px solid var(--apple-red);
+        border-radius: 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+      <div class="container">
+        <a class="navbar-brand fs-4" href="index.html"
+          ><i class="fa-solid fa-apple-whole me-2 text-danger"></i>FRUITAMIN</a
+        >
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto align-items-center">
+            <li class="nav-item">
+              <a class="nav-link active fw-600" href="index.html">Dashboard</a>
+            </li>
+            <li class="nav-item">
+              <a
+                href="contact.html"
+                class="btn btn-dark text-white btn-sm px-4 ms-lg-3 rounded-pill"
+                >Contact Me</a
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container my-5">
+      <div class="row justify-content-center">
+        <div class="col-md-7 form-container p-5 shadow-sm">
+          <h2 class="text-center fw-bold mb-4">Stock Entry</h2>
+          <form onsubmit="addFruit(event)">
+            <div class="mb-3">
+              <label class="form-label small fw-bold">PRODUCT NAME</label>
+              <input
+                type="text"
+                id="name"
+                class="form-control bg-light border-0 py-2"
+                placeholder="e.g. Fuji Apple"
+                required
+              />
+            </div>
+            <div class="row mb-3">
+              <div class="col-md-4">
+                <label class="form-label small fw-bold">DATE IN</label>
+                <input
+                  type="date"
+                  id="start-date"
+                  class="form-control bg-light border-0"
+                  required
+                />
+              </div>
+              <div class="col-md-4">
+                <label class="form-label small fw-bold">EXPIRY</label>
+                <input
+                  type="date"
+                  id="end-date"
+                  class="form-control bg-light border-0"
+                  required
+                />
+              </div>
+              <div class="col-md-4">
+                <label class="form-label small fw-bold">QUANTITY</label>
+                <input
+                  type="number"
+                  id="qty"
+                  class="form-control bg-light border-0"
+                  placeholder="0"
+                  min="1"
+                  required
+                />
+              </div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label small fw-bold">DESCRIPTION</label>
+              <textarea
+                id="desc"
+                class="form-control bg-light border-0"
+                rows="3"
+              ></textarea>
+            </div>
+            <div class="mb-3">
+              <label class="form-label small fw-bold">CATEGORIES</label>
+              <div class="d-flex flex-wrap gap-3 p-2">
+                <div>
+                  <input type="checkbox" id="local" class="form-check-input" />
+                  Local
+                </div>
+                <div>
+                  <input type="checkbox" id="import" class="form-check-input" />
+                  Import
+                </div>
+                <div>
+                  <input
+                    type="checkbox"
+                    id="organic"
+                    class="form-check-input"
+                  />
+                  Organic
+                </div>
+                <div>
+                  <input type="checkbox" id="promo" class="form-check-input" />
+                  Sale
+                </div>
+              </div>
+            </div>
+            <div class="mb-4">
+              <label class="form-label small fw-bold">PRODUCT IMAGE</label>
+              <input
+                type="file"
+                id="image"
+                class="form-control bg-light border-0"
+              />
+            </div>
+            <button
+              type="submit"
+              id="btn-main"
+              class="btn btn-apple w-100 text-uppercase"
+            >
+              Update Inventory
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="container mb-5">
+      <div class="d-flex justify-content-between align-items-end">
+        <h3 class="fw-bold">Current Inventory</h3>
+        <span id="stock-count" class="badge bg-dark rounded-pill px-4 py-2 fs-6"
+          >0 Items</span
+        >
+      </div>
+      <hr />
+      <div id="contents" class="row g-4 mt-2"></div>
+    </div>
+
+    <script src="project.js"></script>
+  </body>
+</html>

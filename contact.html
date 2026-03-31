@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FRUITAMIN - Contact Support</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        background-color: #f5f5f7;
+        font-family: "Inter", sans-serif;
+        color: #1d1d1f;
+      }
+      .navbar {
+        background: white;
+        border-bottom: 1px solid #d2d2d7;
+      }
+      .contact-card {
+        background: white;
+        border-radius: 24px;
+        border: 1px solid #d2d2d7;
+        max-width: 550px;
+        margin: 60px auto;
+        padding: 40px;
+      }
+      .btn-send {
+        background-color: #ff6b6b;
+        color: white;
+        border-radius: 12px;
+        font-weight: 600;
+        padding: 12px;
+        border: none;
+        transition: 0.2s;
+      }
+      .btn-send:hover {
+        opacity: 0.8;
+      }
+      .form-control {
+        background-color: #f5f5f7;
+        border: none;
+        border-radius: 10px;
+        padding: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar navbar-light sticky-top">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="index.html"
+          ><i class="fa-solid fa-arrow-left me-2"></i> Dashboard</a
+        >
+      </div>
+    </nav>
+
+    <div class="container">
+      <div class="contact-card shadow-sm text-center">
+        <h2 class="fw-bold mb-2">Contact Admin</h2>
+        <p class="text-muted mb-4">Ada kendala stok buah? Laporkan di sini.</p>
+
+        <form class="text-start">
+          <div class="mb-3">
+            <label class="form-label small fw-bold">NAMA LENGKAP</label>
+            <input type="text" id="inputName" class="form-control" required />
+          </div>
+          <div class="mb-3">
+            <label class="form-label small fw-bold">ALASAN</label>
+            <select id="inputSubject" class="form-control" required>
+              <option value="Update Stok">Masalah Update Stok</option>
+              <option value="Kerusakan Buah">Buah Rusak/Busuk</option>
+            </select>
+          </div>
+          <div class="mb-4">
+            <label class="form-label small fw-bold">PESAN</label>
+            <textarea
+              id="inputMessage"
+              class="form-control"
+              rows="4"
+              required
+            ></textarea>
+          </div>
+
+          <div class="d-grid gap-3">
+            <button
+              type="button"
+              onclick="submitData('email')"
+              class="btn-send"
+            >
+              KIRIM VIA EMAIL
+            </button>
+            <button
+              type="button"
+              onclick="submitData('whatsapp')"
+              class="btn btn-outline-dark rounded-pill py-2 fw-bold"
+            >
+              KIRIM VIA WHATSAPP
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
